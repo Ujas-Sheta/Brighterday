@@ -1,8 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('shows the ESG assessment headline on the home page', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  const headline = screen.getByRole('heading', {
+    level: 1,
+    name: /standardise and streamline ESG assessments/i,
+  });
+  expect(headline).toBeInTheDocument();
 });
